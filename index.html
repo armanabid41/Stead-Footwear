@@ -91,7 +91,7 @@ header.nav{position:sticky;top:0;z-index:50;background:var(--surface);border-bot
 .hero .btn{background:#fff;color:#111827}
 .hero .btn.ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
 .hero-badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:18px}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px} /* 3 cats for shoes */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} /* 3 cats for shoes */
 .cat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 12px;text-align:center;cursor:pointer;transition:.18s}
 .cat:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--primary)}
 .cat .emoji{font-size:26px}
@@ -274,7 +274,7 @@ html[data-theme="dark"] .toast{background:#eef1f6;color:#0e1116}
         <div class="brand">STEAD</div>
         <p>Premium footwear designed for ultimate comfort and style. Browse our catalog and order directly via WhatsApp.</p>
       </div>
-      <div><h4>Shop</h4><a href="#/shop">All Products</a><a href="#/shop?cat=sneakers">Sneakers</a><a href="#/shop?cat=formal">Formal</a><a href="#/shop?cat=sandals">Sandals</a></div>
+      <div><h4>Shop</h4><a href="#/shop">All Products</a><a href="#/shop?cat=sneakers">Sneakers</a><a href="#/shop?cat=formal">Formal</a><a href="#/shop?cat=sandals">Sandals</a><a href="#/shop?cat=sweaters">Sweaters</a><a href="#/shop?cat=hoodies">Hoodies</a></div>
       <div><h4>Company</h4><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/faq">FAQ</a></div>
       <div><h4>Support</h4><a href="#/faq">How to Order</a><a href="#/faq">Shipping & Returns</a><a href="#/contact">Help Center</a></div>
     </div>
@@ -308,6 +308,8 @@ html[data-theme="dark"] .toast{background:#eef1f6;color:#0e1116}
     {id:'sneakers',name:'Sneakers',emoji:'\uD83D\uDC5F'},
     {id:'formal',name:'Formal',emoji:'\uD83D\uDC5E'},
     {id:'boots',name:'Boots',emoji:'\uD83E\uDD7E'}
+    {id:'sweaters',name:'Sweaters',emoji:'\uD83E\uDDE5'},
+    {id:'hoodies',name:'Hoodies',emoji:'\uD83D\uDC55'}
   ];
   var BRANDS = ['Nike','Adidas','Bata','Apex','Local Premium'];
 
@@ -324,6 +326,7 @@ html[data-theme="dark"] .toast{background:#eef1f6;color:#0e1116}
     {id:9,n:'Casual Canvas Sneakers',c:'sneakers',b:'Bata',p:1200,pAfter:1600,o:1800,r:4.2,rv:4,bd:'',s:'shoe-sneaker2',cl:['#111827','#3b82f6'],oos:1},
     {id:10,n:'Tan Brogue Shoes',c:'formal',b:'Local Premium',p:2800,pAfter:3000,o:3000,r:4.7,rv:10,bd:'New',s:'shoe-brogue',cl:['#a38068','#4b3621'],oos:1},
     {id:11,n:'Outdoor Hiking Boots',c:'boots',b:'Adidas',p:5500,pAfter:6200,o:6200,r:4.6,rv:2,bd:'Sale',s:'shoe-boot2',cl:['#374151','#111827'],oos:1},
+    {id:12,n:"Gent's Premium Cotton Hoodie",c:'hoodies',b:'STEAD',p:1250,o:1550,s:'hoodie-1',imgs:['hoodie-1', 'hoodie-1-2'],sizes: ['M', 'L', 'XL'],desc: "Product Type: Hoodie\nMain Material: Cotton\nFabrics: Philips cotton\nPremium Quality\nFabrication: 320(+-)GSM\nSleeve: Full Sleeve\n100% Export Quality Sewing\n\nSize - M, L, XL\nM - Length 28\" Chest 38\"\nL - Length 29\" Chest 40\"\nXL - Length 30\" Chest 42\""
   ];
 
   var REVIEWS = [
@@ -411,7 +414,8 @@ html[data-theme="dark"] .toast{background:#eef1f6;color:#0e1116}
         (p.oos 
           ? '<button class="btn block" disabled>Out of Stock</button>' 
           : '<button class="btn block" data-add="'+p.id+'">Add to Cart</button>')+
-      '</div></article>';
+        (p.desc ? '<div style="margin-top:20px;padding:16px 18px;background:var(--bg);border:1px solid var(--border);border-radius:14px;font-size:14px;line-height:1.7;white-space:pre-line;color:var(--text)">'+p.desc+'</div>' : '')+
+        '</div></article>';
   }
   function gridHtml(list){
     if(!list.length) return '<div class="empty"><h3>No shoes found</h3><p>Try a different search or filter.</p></div>';
