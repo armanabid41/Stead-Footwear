@@ -414,6 +414,7 @@ html[data-theme="dark"] .toast{background:#eef1f6;color:#0e1116}
         (p.oos 
           ? '<button class="btn block" disabled>Out of Stock</button>' 
           : '<button class="btn block" data-add="'+p.id+'">Add to Cart</button>')+
+        (p.desc ? '<div style="margin-top:20px;padding:16px 18px;background:var(--bg);border:1px solid var(--border);border-radius:14px;font-size:14px;line-height:1.7;white-space:pre-line;color:var(--text)">'+p.desc+'</div>' : '')+
         '</div></article>';
   }
   function gridHtml(list){
@@ -546,8 +547,8 @@ html[data-theme="dark"] .toast{background:#eef1f6;color:#0e1116}
           '<h1 style="font-family:\'Plus Jakarta Sans\',Inter,sans-serif;font-size:30px;margin:6px 0 8px;letter-spacing:-.02em">'+esc(p.n)+'</h1>'+
           '<div class="row"><span class="stars">'+stars(p.r)+'</span><span style="color:var(--muted);font-size:14px">'+p.rv+' reviews</span></div>'+
           '<div class="price" style="margin:14px 0"><b style="font-size:30px">'+money(curPrice)+'</b>'+(p.o?'<s>'+money(p.o)+'</s>':'')+(p.o && p.o > curPrice?'<span style="color:#16a34a;font-weight:700;font-size:14px">Save '+money(p.o-curPrice)+'</span>':'')+'</div>'+
-            (p.desc ? 
-          '<div style="margin:14px 0;padding:16px 18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;font-size:14px;line-height:1.7;white-space:pre-line;color:var(--text)">'+p.desc+'</div>' : '<p style="color:var(--muted)">Premium quality footwear, designed for maximum comfort and durability.</p>')+          '<div style="margin:18px 0"><div class="cat-tag" style="margin-bottom:8px">Color</div><div class="row" id="swatches">'+
+          '<p style="color:var(--muted)">Premium quality footwear, designed for maximum comfort and durability.</p>'+
+          '<div style="margin:18px 0"><div class="cat-tag" style="margin-bottom:8px">Color</div><div class="row" id="swatches">'+
             p.cl.map(function(c,i){ return '<button class="swatch'+(i===0?' active':'')+'" data-sw="'+i+'" style="background:'+c+'" aria-label="Color option"></button>'; }).join('')+
           '</div></div>'+
           '<div class="row wrap" style="margin:20px 0">'+
